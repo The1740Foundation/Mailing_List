@@ -56,6 +56,7 @@ button:disabled{opacity:.6;cursor:wait}
 .thanks p{font-size:16px;margin:0 0 16px}
 .share{display:inline-block;background:#25D366;color:#fff;text-decoration:none;font-weight:700;padding:14px 22px;border-radius:12px;min-height:48px}
 .photo{display:block;width:100%;height:clamp(200px,42vw,380px);object-fit:cover;object-position:center 40%}
+@media (min-width:700px){.photo{max-width:580px;height:auto;aspect-ratio:898/480;margin:24px auto 0;border-radius:14px;box-shadow:0 1px 3px rgba(0,0,0,.08)}}
 .letter p{margin:0 0 14px;font-size:16px;line-height:1.6}
 .letter .sig{display:block;width:210px;max-width:60%;height:auto;margin:6px 0 4px}
 .letter .who{font-size:15px;margin:0;color:var(--muted)}
@@ -148,7 +149,7 @@ footer a{color:var(--muted)}
 
 <section class="card">
 <div class="checks">
-<label class="check"><input type="checkbox" name="email_updates" id="updates"><span>Keep me updated with the weekly 1740 Foundation newsletter</span></label>
+<label class="check"><input type="checkbox" name="email_updates" id="updates" checked><span>Send me the weekly 1740 Foundation newsletter. <span class="opt">Untick if you would rather not hear from us. You can unsubscribe at any time.</span></span></label>
 </div>
 <label class="field" for="where" style="margin-top:16px">How did you hear about us? <span class="opt">(optional)</span></label>
 <input type="text" id="where" name="where">
@@ -158,7 +159,7 @@ footer a{color:var(--muted)}
 <div class="hp" aria-hidden="true"><label for="website">Leave this empty</label><input type="text" id="website" name="website" tabindex="-1" autocomplete="off"></div>
 <p class="error" id="error" role="alert"></p>
 <div style="margin-top:18px"><button type="submit" id="submit">Add my name</button></div>
-<p class="privacy">Your details are collected by The 1740 Foundation (CIO in formation) to evidence community support in funding applications and, if you offer a role or ask for the newsletter, to contact you about it. Funders may see totals and postcode areas. We never sell your details, and you can unsubscribe at any time. To see or remove your details, email <a href="mailto:alastair@alastairhawken.com">alastair@alastairhawken.com</a>.</p>
+<p class="privacy">Your details are collected by The 1740 Foundation (CIO in formation) to evidence community support in funding applications, to send you our newsletter unless you untick the box above, and to contact you about any role you offer. Every newsletter has an unsubscribe link. Funders may see totals and postcode areas. We never sell your details, and you can unsubscribe at any time. To see or remove your details, email <a href="mailto:alastair@1740foundation.org">alastair@1740foundation.org</a>.</p>
 </section>
 </form>
 
@@ -194,7 +195,7 @@ footer a{color:var(--muted)}
   var channel = (params.get("src") || "").replace(/[^a-z0-9_]/gi, "").slice(0, 30);
 
   function needsEmail(){
-    var any = document.getElementById("updates").checked;
+    var any = false;
     document.querySelectorAll(".role").forEach(function(r){ if (r.checked) any = true; });
     return any;
   }
@@ -229,6 +230,7 @@ footer a{color:var(--muted)}
     ["already_signed","volunteer","visit","train","donate","trustee","governance","finance","marketing","grants","events","legal","digital","email_updates"].forEach(function(k){
       body.set(k, form.elements[k].checked ? "Yes" : "");
     });
+    if (!em) body.set("email_updates", "");
     body.set("skills", form.elements["skills"].value.trim());
     body.set("where", form.elements["where"].value.trim());
     body.set("channel", channel);
